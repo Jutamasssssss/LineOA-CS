@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UFUND LINE OA — CS Demo</title>
+<style>
+:root {
+  --lg: #06C755;
+  --lgd: #00a040;
+  --lh: #00b900;
+  --cbg: #efebde;
+  --shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:linear-gradient(135deg,#d4edda 0%,#c8e6c9 50%,#a5d6a7 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 40px;
+  font-family:'Helvetica Neue',Arial,'Noto Sans Thai',sans-serif;
+}
+.top-label{
+  background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);
+  border-radius:24px;padding:8px 22px;font-size:13px;font-weight:700;
+  color:#1a6b3c;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* ── PHONE ── */
+.phone-shell{
+  width:375px;background:#1a1a1a;border-radius:46px;
+  padding:14px 10px 12px;
+  box-shadow:0 25px 70px rgba(0,0,0,0.4),inset 0 0 0 1.5px #3a3a3a;
+}
+.phone-notch-bar{height:30px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
+.notch{width:110px;height:24px;background:#000;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.notch-dot{width:8px;height:8px;background:#1a1a1a;border-radius:50%;}
+.notch-cam{width:10px;height:10px;background:#222;border-radius:50%;border:2px solid #333;}
+.phone-inner{background:var(--cbg);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;height:700px;}
+.phone-home-bar{height:18px;display:flex;align-items:center;justify-content:center;margin-top:6px;}
+.home-bar{width:110px;height:4px;background:#444;border-radius:3px;}
+
+/* ── HEADER ── */
+.line-header{background:var(--lh);padding:10px 14px;display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.btn-back{color:white;font-size:22px;line-height:1;cursor:pointer;font-weight:300;}
+.oa-av-wrap{position:relative;}
+.oa-av{width:36px;height:36px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--lgd);flex-shrink:0;}
+.oa-online{position:absolute;bottom:0;right:0;width:9px;height:9px;background:#4caf50;border-radius:50%;border:1.5px solid var(--lh);}
+.oa-info{flex:1;}
+.oa-name{color:white;font-size:14.5px;font-weight:700;}
+.oa-sub{color:rgba(255,255,255,0.82);font-size:10.5px;margin-top:1px;}
+.hdr-right{display:flex;gap:12px;}
+.hdr-ico{color:white;font-size:17px;cursor:pointer;}
+
+/* ── CHAT ── */
+.chat-scroll{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth;}
+.chat-scroll::-webkit-scrollbar{width:3px;}
+.chat-scroll::-webkit-scrollbar-thumb{background:#c5bfa9;border-radius:3px;}
+
+/* ── INPUT BAR ── */
+.input-bar{background:#f2efea;padding:7px 10px;display:flex;align-items:center;gap:7px;border-top:1px solid #ddd8ce;flex-shrink:0;}
+.ib-ico{font-size:22px;color:#aaa;cursor:pointer;flex-shrink:0;}
+.ib-field{flex:1;background:white;border:1px solid #e0dbd4;border-radius:20px;padding:6px 14px;font-size:13px;color:#bbb;outline:none;}
+.ib-send{width:34px;height:34px;background:var(--lg);border:none;border-radius:50%;color:white;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+
+/* ── RICH MENU 6 กล่อง ── */
+.rich-menu{background:#1c1c1c;flex-shrink:0;padding:5px 6px 4px;border-top:1px solid #2a2a2a;}
+.rm-label-row{text-align:center;font-size:9px;color:#666;margin-bottom:3px;letter-spacing:.3px;}
+.rm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;}
+.rm-btn{
+  background:#252525;border-radius:7px;padding:5px 2px 5px;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  cursor:pointer;border:1.5px solid transparent;
+  transition:all .13s;-webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.rm-btn:hover{background:#333;}
+.rm-btn:active{transform:scale(0.94);}
+.rm-btn.cs-btn{background:linear-gradient(135deg,#004d1a,#00a040);border-color:#00c050;}
+.rm-btn.cs-btn:hover{background:linear-gradient(135deg,#00641f,#00b848);}
+.rm-btn.cs-btn .rm-lbl{color:white;}
+.rm-btn.cs-btn .rm-ico{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+.rm-ico{font-size:17px;line-height:1;}
+.rm-lbl{font-size:7.5px;color:#aaa;text-align:center;line-height:1.25;white-space:nowrap;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{background:white;display:flex;border-top:1px solid #eee;flex-shrink:0;}
+.bn-tab{flex:1;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#aaa;cursor:pointer;}
+.bn-tab.active{color:var(--lg);}
+.bn-tab .bn-ico{font-size:19px;}
+
+/* ── DATE CHIP / SYS NOTE ── */
+.date-chip{text-align:center;font-size:10.5px;color:#9e8e7e;background:rgba(255,255,255,0.65);padding:3px 14px;border-radius:10px;align-self:center;margin:2px 0;}
+.sys-note{align-self:center;background:rgba(255,255,255,0.55);border-radius:8px;padding:3px 10px;font-size:10px;color:#999;margin:1px 0;}
+
+/* ── MSG ROWS ── */
+.msg-row{display:flex;align-items:flex-end;gap:5px;}
+.msg-row.user{flex-direction:row-reverse;}
+.bot-av{width:30px;height:30px;background:white;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--lgd);flex-shrink:0;align-self:flex-start;box-shadow:0 1px 4px rgba(0,0,0,.12);}
+.staff-av{width:30px;height:30px;background:#1565c0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;flex-shrink:0;align-self:flex-start;box-shadow:var(--shadow);}
+.bot-name-tag{font-size:10px;color:#888;margin-bottom:2px;padding-left:35px;}
+.staff-name{font-size:10px;color:#888;margin-bottom:2px;padding-left:35px;}
+.msg-time{font-size:10px;color:#b0a090;align-self:flex-end;margin-bottom:1px;flex-shrink:0;}
+
+.bubble{max-width:248px;padding:9px 12px;font-size:13px;line-height:1.55;color:#2a2a2a;border-radius:14px;box-shadow:var(--shadow);word-break:break-word;}
+.bubble.bot{background:white;border-radius:2px 14px 14px 14px;}
+.bubble.user{background:var(--lg);color:white;border-radius:14px 14px 2px 14px;}
+.bubble.staff{background:white;border-radius:2px 14px 14px 14px;}
+
+/* ── TYPING ── */
+.typing-row{display:flex;align-items:flex-end;gap:5px;}
+.typing-dots{background:white;border-radius:2px 14px 14px 14px;padding:10px 14px;display:flex;align-items:center;gap:4px;box-shadow:var(--shadow);}
+.typing-dots span{width:6px;height:6px;background:#bbb;border-radius:50%;display:inline-block;animation:bounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+/* ── STATUS PILL ── */
+.status-pill{background:rgba(255,255,255,.9);border-radius:20px;padding:5px 13px;display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#444;box-shadow:var(--shadow);align-self:center;margin:2px 0;}
+.sp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sp-orange{background:#ff9800;} .sp-blue{background:#1e88e5;} .sp-green{background:#43a047;} .sp-red{background:#e53935;}
+
+/* ── FLEX CARDS 3 ใบ ── */
+.flex3-wrap{max-width:258px;display:flex;flex-direction:column;gap:5px;}
+.fc3{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:transform .14s,box-shadow .14s;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;}
+.fc3:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18);}
+.fc3:active{transform:scale(0.97);}
+.fc3-ico{width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.fc3-ico.g{background:linear-gradient(135deg,#00732a,#43a047);}
+.fc3-ico.b{background:linear-gradient(135deg,#0d47a1,#1e88e5);}
+.fc3-ico.dg{background:linear-gradient(135deg,#1b5e20,#388e3c);}
+.fc3-body{padding:8px 12px;flex:1;}
+.fc3-title{font-size:13px;font-weight:700;color:#222;}
+.fc3-sub{font-size:11px;color:#888;margin-top:2px;line-height:1.4;}
+.fc3-arrow{padding-right:10px;color:#ccc;font-size:14px;}
+
+/* ── SUBMENU CARD ── */
+.sm-card{max-width:258px;background:white;border-radius:2px 14px 14px 14px;overflow:hidden;box-shadow:var(--shadow);}
+.sm-head{padding:10px 13px;color:white;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.sm-head.g{background:linear-gradient(135deg,#00732a,#43a047);}
+.sm-head.b{background:linear-gradient(135deg,#0d47a1,#1e88e5);}
+.sm-head.dg{background:linear-gradient(135deg,#1b5e20,#388e3c);}
+.sm-item{padding:10px 13px;font-size:12.5px;color:#333;border-bottom:1px solid #f2f2f2;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;-webkit-tap-highlight-color:transparent;}
+.sm-item:last-child{border-bottom:none;}
+.sm-item:hover{background:#f7f7f7;}
+.sm-item:active{background:#efefef;}
+.sm-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dg-dot{background:#388e3c;}.db-dot{background:#1e88e5;}.g-dot{background:#43a047;}
+
+/* ── AUTO REPLY CARD ── */
+.ar-card{max-width:258px;background:white;border-radius:2px 14px 14px 14px;overflow:hidden;box-shadow:var(--shadow);}
+.ar-head{padding:10px 13px;display:flex;align-items:center;gap:8px;color:white;font-size:13px;font-weight:700;}
+.ar-head.green{background:linear-gradient(135deg,#00732a,#43a047);}
+.ar-head.blue{background:linear-gradient(135deg,#0d47a1,#1e88e5);}
+.ar-head.dgreen{background:linear-gradient(135deg,#1b5e20,#388e3c);}
+.ar-head.orange{background:linear-gradient(135deg,#e65100,#fb8c00);}
+.ar-head.purple{background:linear-gradient(135deg,#4a148c,#7b1fa2);}
+.ar-head.red{background:linear-gradient(135deg,#b71c1c,#e53935);}
+.ar-head.teal{background:linear-gradient(135deg,#004d40,#00897b);}
+.ar-body{padding:10px 13px;font-size:12.5px;color:#444;line-height:1.7;}
+.ar-body b{color:#222;}
+.ar-body a{color:#1a73e8;text-decoration:none;}
+.ar-divider{height:1px;background:#f0f0f0;margin:0 13px;}
+.ar-q{padding:8px 13px 4px;font-size:11.5px;color:#666;text-align:center;}
+.ar-btns{padding:6px 10px 10px;display:flex;flex-direction:column;gap:6px;}
+.ar-btn{width:100%;padding:9px;border-radius:9px;border:none;cursor:pointer;font-size:12.5px;font-weight:600;font-family:inherit;transition:opacity .14s,transform .1s;-webkit-tap-highlight-color:transparent;}
+.ar-btn:active{transform:scale(0.97);}
+.ar-btn.yes{background:var(--lg);color:white;}
+.ar-btn.no{background:white;color:#555;border:1.5px solid #ddd;}
+
+/* ── VERIFY CARD ── */
+.vc-card{max-width:258px;background:white;border-radius:2px 14px 14px 14px;overflow:hidden;box-shadow:var(--shadow);}
+.vc-head{padding:10px 13px;background:linear-gradient(135deg,#4a148c,#7b1fa2);color:white;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.vc-body{padding:10px 13px;font-size:12px;color:#444;line-height:1.65;}
+.vc-body b{color:#333;}
+.vc-btns{padding:5px 10px 10px;display:flex;flex-direction:column;gap:5px;}
+.vc-btn{width:100%;padding:8px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;background:#f3e5f5;color:#4a148c;transition:background .12s;-webkit-tap-highlight-color:transparent;}
+.vc-btn:hover{background:#e1bee7;}
+
+/* ── RATING CARD ── */
+.rating-card{max-width:258px;background:white;border-radius:2px 14px 14px 14px;overflow:hidden;box-shadow:var(--shadow);}
+.rc-head{padding:10px 13px;background:linear-gradient(135deg,#00732a,#43a047);display:flex;align-items:center;gap:8px;color:white;font-size:13px;font-weight:700;}
+.rc-sub{padding:8px 13px 4px;font-size:12px;color:#555;text-align:center;line-height:1.5;}
+.rc-stars{padding:4px 10px 10px;display:flex;flex-direction:column;gap:5px;}
+.rc-star{width:100%;padding:8px 12px;background:white;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s,border-color .12s;font-family:inherit;-webkit-tap-highlight-color:transparent;}
+.rc-star:hover{background:#f1fdf4;border-color:var(--lg);}
+.rc-star.picked{background:#e8f5e9;border-color:#00a040;}
+.rc-star .star-num{font-weight:700;color:#333;min-width:30px;}
+
+/* ── THANK YOU ── */
+.ty-card{max-width:258px;background:#e8f5e9;border-radius:2px 14px 14px 14px;padding:12px 14px;box-shadow:var(--shadow);border-left:4px solid var(--lg);}
+.ty-card .ty-title{font-size:13.5px;font-weight:700;color:#1b5e20;margin-bottom:5px;}
+.ty-card .ty-body{font-size:12px;color:#2e7d32;line-height:1.55;}
+
+/* ── ANIM ── */
+.fade-in{animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.hidden{display:none!important;}
+
+/* ── FLOW GUIDE ── */
+.flow-guide{width:375px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-top:18px;}
+.fg-title{font-size:11.5px;font-weight:700;color:#1a6b3c;margin-bottom:8px;text-align:center;}
+.fg-steps{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.fg-step{background:#f1f8e9;border:1.5px solid #a5d6a7;border-radius:14px;padding:4px 10px;font-size:10.5px;color:#2e7d32;font-weight:600;}
+.fg-step.current{background:#00b900;color:white;border-color:#00b900;}
+.fg-step.done{background:#e8f5e9;color:#81c784;border-color:#c8e6c9;}
+
+/* ── PATH CHOICE ── */
+.path-choice{background:rgba(255,255,255,.95);border-radius:16px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-top:12px;width:375px;}
+.pc-title{font-size:11.5px;font-weight:700;color:#555;text-align:center;margin-bottom:9px;}
+.pc-btns{display:flex;gap:7px;flex-wrap:wrap;}
+.pc-btn{flex:1;min-width:90px;padding:9px 7px;border-radius:11px;border:2px solid;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;text-align:center;line-height:1.4;}
+.pc-btn.a{border-color:#00b900;color:#00b900;background:white;}
+.pc-btn.a:hover{background:#00b900;color:white;}
+.pc-btn.b{border-color:#e53935;color:#e53935;background:white;}
+.pc-btn.b:hover{background:#e53935;color:white;}
+
+.reset-btn{margin-top:12px;background:white;border:2px solid #00b900;color:#00b900;border-radius:20px;padding:8px 24px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit;}
+.reset-btn:hover{background:#00b900;color:white;}
+
+/* ── LIVECHAT BANNER ── */
+.lc-banner{max-width:258px;background:linear-gradient(135deg,#1565c0,#1e88e5);border-radius:10px;padding:10px 14px;color:white;box-shadow:var(--shadow);}
+.lc-title{font-size:13px;font-weight:700;}
+.lc-sub{font-size:11px;opacity:.88;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="top-label">📱 UFUND LINE OA — Customer Service Demo (SOP v1.0)</div>
+
+<div class="phone-shell">
+  <div class="phone-notch-bar">
+    <div class="notch"><div class="notch-dot"></div><div class="notch-cam"></div><div class="notch-dot"></div></div>
+  </div>
+  <div class="phone-inner">
+
+    <!-- HEADER -->
+    <div class="line-header">
+      <span class="btn-back">‹</span>
+      <div class="oa-av-wrap">
+        <div class="oa-av">U</div>
+        <div class="oa-online"></div>
+      </div>
+      <div class="oa-info">
+        <div class="oa-name">UFUND ผ่อนไม่จ้อบัตร</div>
+        <div class="oa-sub">Official Account · ออนไลน์</div>
+      </div>
+      <div class="hdr-right">
+        <span class="hdr-ico">🔍</span>
+        <span class="hdr-ico">⋯</span>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-scroll" id="chatScroll"></div>
+
+    <!-- INPUT BAR -->
+    <div class="input-bar">
+      <span class="ib-ico">＋</span>
+      <div class="ib-field">พิมพ์ข้อความ...</div>
+      <span class="ib-ico">☺</span>
+      <button class="ib-send">&#9658;</button>
+    </div>
+
+    <!-- RICH MENU 6 กล่อง -->
+    <div class="rich-menu">
+      <div class="rm-label-row">เมนูหลัก</div>
+      <div class="rm-grid">
+        <div class="rm-btn" onclick="rmClick('loan')">
+          <span class="rm-ico">📝</span>
+          <span class="rm-lbl">สมัคร<br>สินเชื่อ</span>
+        </div>
+        <div class="rm-btn" onclick="rmClick('payment')">
+          <span class="rm-ico">💳</span>
+          <span class="rm-lbl">ชำระ<br>เงิน</span>
+        </div>
+        <div class="rm-btn cs-btn" onclick="rmClick('cs')">
+          <span class="rm-ico">🎧</span>
+          <span class="rm-lbl">Customer<br>Service</span>
+        </div>
+        <div class="rm-btn" onclick="rmClick('status')">
+          <span class="rm-ico">📦</span>
+          <span class="rm-lbl">สถานะ<br>สัญญา</span>
+        </div>
+        <div class="rm-btn" onclick="rmClick('promo')">
+          <span class="rm-ico">🎁</span>
+          <span class="rm-lbl">โปรโม<br>ชั่น</span>
+        </div>
+        <div class="rm-btn" onclick="rmClick('branch')">
+          <span class="rm-ico">📍</span>
+          <span class="rm-lbl">สาขา<br>ใกล้บ้าน</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <div class="bn-tab active"><span class="bn-ico">💬</span>Chat</div>
+      <div class="bn-tab"><span class="bn-ico">🏠</span>Home</div>
+      <div class="bn-tab"><span class="bn-ico">🎁</span>Coupon</div>
+      <div class="bn-tab"><span class="bn-ico">👤</span>Profile</div>
+    </div>
+  </div>
+  <div class="phone-home-bar"><div class="home-bar"></div></div>
+</div>
+
+<!-- FLOW GUIDE -->
+<div class="flow-guide">
+  <div class="fg-title">🗺️ Customer Journey Flow</div>
+  <div class="fg-steps" id="flowSteps"></div>
+</div>
+
+<!-- PATH CHOICE -->
+<div class="path-choice hidden" id="pathChoice">
+  <div class="pc-title" id="pcTitle">เลือก Scenario</div>
+  <div class="pc-btns" id="pcBtns"></div>
+</div>
+
+<button class="reset-btn" onclick="resetDemo()">🔄 เริ่มใหม่ตั้งแต่ต้น</button>
+
+<script>
+const chat = document.getElementById('chatScroll');
+const pathChoice = document.getElementById('pathChoice');
+
+const FLOW = [
+  'Greeting','Rich Menu','Flex Cards 3 ใบ','Sub-menu',
+  'Auto Reply (SOP)','ได้ข้อมูลครบ?',
+  'Verify ตัวตน','Tag SLA / รวมแชท',
+  'Live Chat','ตรวจสอบ & แก้ไข','แก้ได้?',
+  'อัปเดต Status','Rating + ปิดเคส','จบ'
+];
+let done=[], cur='';
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const scrollBot=()=>{chat.scrollTop=chat.scrollHeight;};
+
+function updateFlow(s){
+  cur=s;
+  document.getElementById('flowSteps').innerHTML=FLOW.map(x=>{
+    let c='fg-step';
+    if(x===s)c+=' current';
+    else if(done.includes(x))c+=' done';
+    return`<div class="${c}">${x}</div>`;
+  }).join('');
+}
+function markDone(s){if(!done.includes(s))done.push(s);}
+function getTime(){const n=new Date();return`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;}
+
+function addDateChip(t){const e=document.createElement('div');e.className='date-chip fade-in';e.textContent=t;chat.appendChild(e);scrollBot();}
+function addSys(t){const e=document.createElement('div');e.className='sys-note fade-in';e.textContent=t;chat.appendChild(e);scrollBot();}
+function addBotName(n='UFUND Bot'){const e=document.createElement('div');e.className='bot-name-tag fade-in';e.textContent=n;chat.appendChild(e);}
+function addStaffName(){const e=document.createElement('div');e.className='staff-name fade-in';e.textContent='เจ้าหน้าที่ CS';chat.appendChild(e);}
+
+function addTyping(isStaff=false){
+  const row=document.createElement('div');row.className='typing-row fade-in';row.id='typ';
+  const av=document.createElement('div');av.className=isStaff?'staff-av':'bot-av';av.textContent=isStaff?'👤':'U';
+  const d=document.createElement('div');d.className='typing-dots';d.innerHTML='<span></span><span></span><span></span>';
+  row.appendChild(av);row.appendChild(d);chat.appendChild(row);scrollBot();
+}
+function removeTyping(){const t=document.getElementById('typ');if(t)t.remove();}
+
+async function botSay(html,delay=900,isStaff=false,showName=true){
+  if(showName)isStaff?addStaffName():addBotName();
+  addTyping(isStaff);
+  await sleep(delay);
+  removeTyping();
+  const row=document.createElement('div');row.className='msg-row fade-in';
+  const av=document.createElement('div');av.className=isStaff?'staff-av':'bot-av';av.textContent=isStaff?'👤':'U';
+  const t=document.createElement('div');t.className='msg-time';t.textContent=getTime();
+  const w=document.createElement('div');w.innerHTML=html;
+  row.appendChild(av);row.appendChild(w);row.appendChild(t);
+  chat.appendChild(row);scrollBot();return row;
+}
+
+async function userSay(text,delay=400){
+  await sleep(delay);
+  const row=document.createElement('div');row.className='msg-row user fade-in';
+  const t=document.createElement('div');t.className='msg-time';t.textContent=getTime();
+  const b=document.createElement('div');b.className='bubble user';b.innerHTML=text;
+  row.appendChild(t);row.appendChild(b);chat.appendChild(row);scrollBot();
+}
+
+function addPill(cls,text){
+  const p=document.createElement('div');p.className='status-pill fade-in';
+  p.innerHTML=`<div class="sp-dot ${cls}"></div><span>${text}</span>`;
+  chat.appendChild(p);scrollBot();
+}
+
+function disableAll(){
+  chat.querySelectorAll('button').forEach(b=>{b.disabled=true;b.style.opacity='0.5';b.style.cursor='default';});
+}
+
+function showChoice(title,opts){
+  pathChoice.classList.remove('hidden');
+  document.getElementById('pcTitle').textContent=title;
+  const c=document.getElementById('pcBtns');c.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className=`pc-btn ${o.cls}`;b.innerHTML=o.label;
+    b.onclick=()=>{pathChoice.classList.add('hidden');o.fn();};
+    c.appendChild(b);
+  });
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+
+function resetDemo(){
+  chat.innerHTML='';pathChoice.classList.add('hidden');
+  done=[];updateFlow('Greeting');startGreeting();
+}
+
+// ══════════════════════════════════════════════
+// GREETING — ข้อความต้อนรับเท่านั้น (ไม่มีการ์ด)
+// ══════════════════════════════════════════════
+async function startGreeting(){
+  updateFlow('Greeting');
+  addDateChip('วันนี้  ·  10 เมษายน 2026');
+
+  await botSay(`<div class="bubble bot">
+    สวัสดีค่ะ ที่นี่ UFUND Customer Service ยินดีให้บริการค่ะ 😊<br><br>
+    กรุณาเลือกเมนูที่ต้องการด้านล่างได้เลยนะคะ
+  </div>`, 800);
+
+  markDone('Greeting');
+  updateFlow('Rich Menu');
+  addSys('— Rich Menu พร้อมใช้งาน กดเลือกเมนูด้านล่างได้เลย —');
+}
+
+// ══════════════════════════════════════════════
+// RICH MENU CLICK
+// ══════════════════════════════════════════════
+async function rmClick(type){
+  markDone('Rich Menu');
+
+  if(type==='cs'){
+    await userSay('🎧 Customer Service', 200);
+    updateFlow('Flex Cards 3 ใบ');
+    await showFlexCards();
+
+  } else if(type==='loan'){
+    await userSay('📝 สมัครสินเชื่อ', 200);
+    updateFlow('Sub-menu');
+    await showLoanSubMenu();
+
+  } else if(type==='payment'){
+    await userSay('💳 ชำระเงิน', 200);
+    updateFlow('Sub-menu');
+    await showPaymentSubMenu();
+
+  } else if(type==='status'){
+    await userSay('📦 สถานะสัญญา', 200);
+    updateFlow('Auto Reply (SOP)');
+    await autoReplyStatus();
+
+  } else if(type==='promo'){
+    await userSay('🎁 โปรโมชั่น', 200);
+    updateFlow('Auto Reply (SOP)');
+    await autoReplyPromo();
+
+  } else if(type==='branch'){
+    await userSay('📍 สาขาใกล้บ้าน', 200);
+    updateFlow('Auto Reply (SOP)');
+    await autoReplyBranch();
+  }
+}
+
+// ══════════════════════════════════════════════
+// FLEX CARDS 3 ใบ — Customer Service
+// ══════════════════════════════════════════════
+async function showFlexCards(){
+  await botSay(`<div class="flex3-wrap">
+    <div class="fc3" onclick="selectCard('loan')">
+      <div class="fc3-ico g">📝</div>
+      <div class="fc3-body">
+        <div class="fc3-title">1. สมัครสินเชื่อ</div>
+        <div class="fc3-sub">Apply for Loan</div>
+      </div>
+      <div class="fc3-arrow">›</div>
+    </div>
+    <div class="fc3" onclick="selectCard('payment')">
+      <div class="fc3-ico b">💳</div>
+      <div class="fc3-body">
+        <div class="fc3-title">2. ชำระเงิน</div>
+        <div class="fc3-sub">Payment</div>
+      </div>
+      <div class="fc3-arrow">›</div>
+    </div>
+    <div class="fc3" onclick="selectCard('other')">
+      <div class="fc3-ico dg">❓</div>
+      <div class="fc3-body">
+        <div class="fc3-title">3. สอบถามอื่นๆ</div>
+        <div class="fc3-sub">Other Inquiries</div>
+      </div>
+      <div class="fc3-arrow">›</div>
+    </div>
+  </div>`, 900, false, false);
+}
+
+async function selectCard(type){
+  disableAll();
+  markDone('Flex Cards 3 ใบ');
+  const lbl={loan:'สมัครสินเชื่อ 📝',payment:'ชำระเงิน 💳',other:'สอบถามอื่นๆ ❓'};
+  await userSay(lbl[type],200);
+  updateFlow('Sub-menu');
+  if(type==='loan') await showLoanSubMenu();
+  else if(type==='payment') await showPaymentSubMenu();
+  else await showOtherSubMenu();
+}
+
+// ══════════════════════════════════════════════
+// SUB-MENUS
+// ══════════════════════════════════════════════
+async function showLoanSubMenu(){
+  await botSay(`<div class="sm-card">
+    <div class="sm-head g">📝 สมัครสินเชื่อ — เลือกประเภท</div>
+    <div class="sm-item" onclick="selectSub('loan','general')"><div class="sm-dot g-dot"></div>ขั้นตอนการสมัคร — บุคคลทั่วไป</div>
+    <div class="sm-item" onclick="selectSub('loan','student')"><div class="sm-dot g-dot"></div>ขั้นตอนการสมัคร — นักศึกษา</div>
+    <div class="sm-item" onclick="selectSub('loan','kyc')"><div class="sm-dot g-dot"></div>เอกสารยืนยันตัวตน (KYC)</div>
+    <div class="sm-item" onclick="selectSub('loan','down_general')"><div class="sm-dot g-dot"></div>เงินดาวน์ — บุคคลทั่วไป</div>
+    <div class="sm-item" onclick="selectSub('loan','down_student')"><div class="sm-dot g-dot"></div>เงินดาวน์ — นักศึกษา</div>
+    <div class="sm-item" onclick="selectSub('loan','interest')"><div class="sm-dot g-dot"></div>สอบถามดอกเบี้ย</div>
+  </div>`, 900);
+}
+
+async function showPaymentSubMenu(){
+  await botSay(`<div class="sm-card">
+    <div class="sm-head b">💳 ชำระเงิน — เลือกหัวข้อ</div>
+    <div class="sm-item" onclick="selectSub('payment','how')"><div class="sm-dot db-dot"></div>วิธีการชำระเงิน / รอบชำระ</div>
+    <div class="sm-item" onclick="selectSub('payment','receipt')"><div class="sm-dot db-dot"></div>ขอใบเสร็จ / ใบแจ้งหนี้</div>
+    <div class="sm-item" onclick="selectSub('payment','overdue')"><div class="sm-dot db-dot"></div>สอบถามค่าปรับ / ค่าติดตาม</div>
+    <div class="sm-item" onclick="selectSub('payment','overpay')"><div class="sm-dot db-dot"></div>ชำระเงินเกิน</div>
+    <div class="sm-item" onclick="selectSub('payment','close')"><div class="sm-dot db-dot"></div>ยอดปิดสัญญา</div>
+    <div class="sm-item" onclick="selectSub('payment','qr')"><div class="sm-dot db-dot"></div>QR Code ชำระเงินมีปัญหา</div>
+  </div>`, 900);
+}
+
+async function showOtherSubMenu(){
+  await botSay(`<div class="sm-card">
+    <div class="sm-head dg">❓ สอบถามอื่นๆ — เลือกหัวข้อ</div>
+    <div class="sm-item" onclick="selectSub('other','lock')"><div class="sm-dot dg-dot"></div>ปัญหาเครื่องล็อค / เงื่อนไขล็อคเครื่อง</div>
+    <div class="sm-item" onclick="selectSub('other','jam')"><div class="sm-dot dg-dot"></div>ลบโปรไฟล์ JAM (iPhone/iPad)</div>
+    <div class="sm-item" onclick="selectSub('other','app')"><div class="sm-dot dg-dot"></div>เข้า Mobile App / UFUND Portal ไม่ได้</div>
+    <div class="sm-item" onclick="selectSub('other','ncb')"><div class="sm-dot dg-dot"></div>สถานะเครดิตบูโร (NCB)</div>
+    <div class="sm-item" onclick="selectSub('other','contract')"><div class="sm-dot dg-dot"></div>ขอเอกสารปิดสัญญา</div>
+    <div class="sm-item" onclick="selectSub('other','complaint')"><div class="sm-dot dg-dot"></div>ร้องเรียนเจ้าหน้าที่สาขา</div>
+  </div>`, 900);
+}
+
+// ══════════════════════════════════════════════
+// SUB-MENU SELECTION → AUTO REPLY (SOP data)
+// ══════════════════════════════════════════════
+async function selectSub(menu,item){
+  disableAll();
+  markDone('Sub-menu');
+  updateFlow('Auto Reply (SOP)');
+
+  const labels={
+    loan:{general:'ขั้นตอนการสมัคร — บุคคลทั่วไป',student:'ขั้นตอนการสมัคร — นักศึกษา',kyc:'เอกสารยืนยันตัวตน (KYC)',down_general:'เงินดาวน์ — บุคคลทั่วไป',down_student:'เงินดาวน์ — นักศึกษา',interest:'สอบถามดอกเบี้ย'},
+    payment:{how:'วิธีการชำระเงิน / รอบชำระ',receipt:'ขอใบเสร็จ / ใบแจ้งหนี้',overdue:'สอบถามค่าปรับ',overpay:'ชำระเงินเกิน',close:'ยอดปิดสัญญา',qr:'QR Code มีปัญหา'},
+    other:{lock:'ปัญหาเครื่องล็อค',jam:'ลบโปรไฟล์ JAM',app:'เข้า App ไม่ได้',ncb:'สถานะ NCB',contract:'ขอเอกสารปิดสัญญา',complaint:'ร้องเรียนเจ้าหน้าที่'}
+  };
+  await userSay(labels[menu]?.[item]||item, 200);
+  await showAutoReply(menu, item);
+}
+
+async function showAutoReply(menu, item){
+  let headCls='green', icon='💬', title='', body='';
+
+  // ── สมัครสินเชื่อ ─────────────────────────
+  if(menu==='loan' && item==='general'){
+    headCls='green'; icon='🥳'; title='ขั้นตอนการสมัคร — บุคคลทั่วไป';
+    body=`สำหรับบุคคลทั่วไป คลิกลิงก์: <a href="#">https://ufund.onelink.me/JJR7/0xsug3g5</a><br><br>
+<b>หลักเกณฑ์เบื้องต้น:</b><br>
+✅ สัญชาติไทย อายุ 20–60 ปีบริบูรณ์<br>
+✅ มีอาชีพและรายได้ที่แน่นอน<br>
+✅ มีบัตรประชาชนตัวจริง<br>
+✅ หลักฐานการอนุมัติสินเชื่อ (✅ ในระบบ)<br><br>
+เมื่อสมัครเรียบร้อยแล้ว ติดต่อสาขาที่เลือกเพื่อยืนยันตัวตนได้เลยนะคะ<br>
+<span style="font-size:11px;color:#888;">*การพิจารณาเป็นไปตามเงื่อนไขที่บริษัทกำหนด</span>`;
+  }
+  else if(menu==='loan' && item==='student'){
+    headCls='green'; icon='🥰'; title='ขั้นตอนการสมัคร — นักศึกษา';
+    body=`สำหรับนักศึกษา คลิกลิงก์: <a href="#">https://bit.ly/4aZBFCL</a><br><br>
+<b>หลักเกณฑ์เบื้องต้น:</b><br>
+✅ นักศึกษาสัญชาติไทย อายุ 18 ปีบริบูรณ์ขึ้นไป<br>
+✅ กำลังศึกษาระดับ ปวส. / ป.ตรี / โท / เอก<br>
+✅ สถานภาพนักศึกษาปกติ ยังไม่จบการศึกษา<br>
+✅ มีบุคคลอ้างอิงที่ติดต่อได้ตลอด (แนะนำเป็นผู้ปกครอง)<br>
+<span style="font-size:11px;color:#888;">*การพิจารณาเป็นไปตามเงื่อนไขที่บริษัทกำหนด</span>`;
+  }
+  else if(menu==='loan' && item==='kyc'){
+    headCls='green'; icon='🪪'; title='เอกสารยืนยันตัวตน (KYC)';
+    body=`<b>🎓 สำหรับนักศึกษา:</b><br>
+✅ บัตรประชาชนตัวจริง<br>
+✅ บัตรนักศึกษาตัวจริง<br>
+✅ ระเบียนประวัติ (ชื่อคณะ/รหัสนศ./ระดับ/สถานภาพ)<br>
+✅ หมายเลขยืนยันตัวตน: <a href="#">https://bit.ly/3RM6fpU</a><br>
+<span style="font-size:11px;color:#666;">**ยังไม่มีบัตรนักศึกษา: เพิ่มใบเสร็จค่าเทอมล่าสุดแทน</span><br><br>
+<b>👤 สำหรับบุคคลทั่วไป:</b><br>
+✅ บัตรประชาชนตัวจริง<br>
+✅ Statement ย้อนหลัง 6 เดือน (ไฟล์ที่ออกโดยธนาคารเท่านั้น)`;
+  }
+  else if(menu==='loan' && item==='down_general'){
+    headCls='green'; icon='💰'; title='เงินดาวน์ — บุคคลทั่วไป';
+    body=`สำหรับบุคคลทั่วไป:<br>
+• ผ่อนชำระโดยมีเงินดาวน์เริ่มต้น <b>0%</b> (กรณีสินเชื่อที่อนุมัติเท่ากับราคาเครื่อง)<br>
+• กรณีสินเชื่อที่ได้รับ <b>ไม่ถึงราคาเครื่อง</b> → ชำระส่วนต่างเพิ่มเติม<br><br>
+สามารถตรวจสอบรายละเอียดได้ที่สาขาได้เลยค่ะ<br>
+<span style="font-size:11px;color:#888;">***การพิจารณาอนุมัติเป็นไปตามหลักเกณฑ์ของบริษัท</span>`;
+  }
+  else if(menu==='loan' && item==='down_student'){
+    headCls='green'; icon='🎓'; title='เงินดาวน์ — นักศึกษา';
+    body=`สำหรับนักศึกษา บริษัทคิดวงเงินเต็มหักจากราคาเครื่อง:<br><br>
+• เงินดาวน์เริ่มต้นที่ <b>10%</b><br>
+• สูงสุดไม่เกิน <b>70%</b> ของราคาเครื่อง<br><br>
+<span style="font-size:11px;color:#888;">การพิจารณาอนุมัติเป็นไปตามหลักเกณฑ์และเงื่อนไขที่บริษัทกำหนดนะคะ</span>`;
+  }
+  else if(menu==='loan' && item==='interest'){
+    headCls='green'; icon='📊'; title='อัตราดอกเบี้ย UFUND';
+    body=`<b>👤 บุคคลทั่วไป:</b><br>
+อัตราดอกเบี้ยเริ่มต้นที่ <b>0.99%</b> ต่อเดือนนะคะ<br><br>
+<b>🎓 นักศึกษา:</b><br>
+อัตราดอกเบี้ยอยู่ที่ <b>2.75%</b> ต่อเดือนนะคะ<br><br>
+<span style="font-size:11px;color:#888;">การพิจารณาอนุมัติเป็นไปตามหลักเกณฑ์และเงื่อนไขที่บริษัทกำหนดค่ะ</span>`;
+  }
+
+  // ── ชำระเงิน ──────────────────────────────
+  else if(menu==='payment' && item==='how'){
+    headCls='blue'; icon='💳'; title='วิธีการชำระเงิน / รอบชำระ';
+    body=`รอบชำระนับจากวันที่ลูกค้าได้รับสินค้านะคะ<br><br>
+✒️ ทำสัญญาวันที่ <b>1–15</b> → ใบแจ้งยอดส่งช่วงวันที่ 20 | ชำระทุกวันที่ <b>1</b> ของเดือน<br>
+✒️ ทำสัญญาวันที่ <b>16–31</b> → ใบแจ้งยอดส่งช่วงวันที่ 5 | ชำระทุกวันที่ <b>16</b> ของเดือน<br><br>
+<b>ช่องทางชำระ:</b><br>
+🏧 ATM / เคาน์เตอร์ธนาคาร → ใส่เลขสัญญา 10 หลัก<br>
+📱 Mobile Banking → โอนผ่านแอปธนาคาร<br>
+🏪 เคาน์เตอร์เซอร์วิส / 7-Eleven → Barcode จากระบบ<br>
+⚠️ ชำระก่อนเวลา 23.00 น. ของวันที่กำหนดเท่านั้น`;
+  }
+  else if(menu==='payment' && item==='receipt'){
+    headCls='blue'; icon='🧾'; title='ขอใบเสร็จ / ใบแจ้งหนี้';
+    body=`ระบบตัดรับยอดตามวันที่ลูกค้าชำระแล้วนะคะ<br><br>
+<b>K2:</b> ใบเสร็จอัปเดตภายใน <b>7–14 วันทำการ</b> (ไม่รวมเสาร์-อาทิตย์และวันหยุดนักขัตฤกษ์)<br>
+🔗 <a href="https://bit.ly/3RM6fpU">https://bit.ly/3RM6fpU</a><br><br>
+<b>ITOS:</b> ใบเสร็จอัปเดตภายใน <b>3 วันทำการ</b><br>
+🔗 <a href="#">https://ufund.onelink.me/JJR7/0xsug3g5</a><br><br>
+แนะนำให้เก็บหลักฐานการชำระไว้ด้วยนะคะ 🧾`;
+  }
+  else if(menu==='payment' && item==='overdue'){
+    headCls='orange'; icon='⚠️'; title='ค่าปรับ / ค่าติดตาม';
+    body=`หากชำระล่าช้าเกิน <b>23.00 น.</b> ของวันที่กำหนด:<br><br>
+• ชำระหลังเวลา 23.01 น. ภายใน 7 วัน (ไม่เกิน 23.00 น.) → ค่าปรับ <b>100 บาท/งวด</b><br>
+• หากเกิน 7 วัน เกิน 23.00 น. → ค่าติดตามทวงถาม <b>50–100 บาท</b><br><br>
+ค่าปรับต้องชำระพร้อมค่างวดในงวดปัจจุบันเลยนะคะ<br>
+แนะนำให้ชำระตรงเวลาเสมอนะคะ 🕙`;
+  }
+  else if(menu==='payment' && item==='overpay'){
+    headCls='blue'; icon='💸'; title='ชำระเงินเกิน';
+    body=`กรณีชำระเงินเกิน ขอให้ส่งเอกสารดังนี้ค่ะ:<br><br>
+1️⃣ สำเนาบัตรประชาชน (เซ็น <i>ขอเงินคืนเนื่องจากชำระเกิน</i>)<br>
+2️⃣ Book bank ชื่อลูกค้า<br>
+3️⃣ Slip โอนเงินล่าสุด<br><br>
+📧 ส่งมาที่: Kamonwan.T@comseven.com<br>
+📧 และ: Boripat.C@comseven.com ค่ะ`;
+  }
+  else if(menu==='payment' && item==='close'){
+    headCls='blue'; icon='📄'; title='ยอดปิดสัญญา';
+    body=`ขณะนี้ทีมกำลังตรวจสอบยอดปิดสัญญาให้นะคะ<br>จะแจ้งผลให้ทราบโดยเร็วที่สุดเลยค่ะ<br><br>
+หากต้องการยอดปิดสัญญาที่แน่นอน จำเป็นต้องยืนยันตัวตนก่อนนะคะ 🙏`;
+  }
+  else if(menu==='payment' && item==='qr'){
+    headCls='orange'; icon='📲'; title='QR Code ชำระเงินมีปัญหา';
+    body=`ขออภัยในความไม่สะดวกนะคะ ทีมกำลังตรวจสอบปัญหา QR Code ให้อยู่ค่ะ<br><br>
+ในระหว่างนี้ ลูกค้าสามารถ:<br>
+📧 ดาวน์โหลดใบแจ้งหนี้จาก E-mail ที่ลงทะเบียนไว้<br>
+📱 แล้วนำไปชำระค่างวดได้ตามปกตินะคะ<br><br>
+จะแจ้งผลให้ทราบโดยเร็วที่สุดนะคะ 🙏`;
+  }
+
+  // ── สอบถามอื่นๆ ───────────────────────────
+  else if(menu==='other' && item==='lock'){
+    headCls='red'; icon='🔒'; title='ปัญหาเครื่องล็อค / เงื่อนไข';
+    body=`<b>เงื่อนไขการล็อคเครื่อง:</b><br>
+หากค้างชำระค่างวดครบ <b>2 งวด</b> เครื่องอาจถูกระงับการใช้งาน<br>
+แนะนำให้ชำระค่างวดภายในกำหนดเพื่อป้องกันการถูกล็อคเครื่องค่ะ<br><br>
+<b>กรณีเครื่องถูกล็อคแล้ว:</b><br>
+• ชำระยอดค้าง <b>ทั้งหมด</b> รวมค่าปรับ<br>
+• ระบบจะปลดล็อคอัตโนมัติหลัง <b>30 นาที</b><br>
+• เชื่อมต่ออินเทอร์เน็ตเพื่อรับการปลดล็อค<br><br>
+<span style="color:#e65100;font-size:11.5px;">⚠️ ระบบจะล็อคอีกครั้งหากยังมียอดค้างอยู่</span>`;
+  }
+  else if(menu==='other' && item==='jam'){
+    headCls='teal'; icon='📱'; title='ลบโปรไฟล์ JAM (iPhone/iPad)';
+    body=`ลูกค้าสามารถ <b>Walk-in ที่สาขาโดยไม่ต้องนัดหมาย</b> ค่ะ<br>
+❗ แจ้งเจ้าหน้าที่ว่า "มาลบโปรแกรมของ UFUND"<br>
+❗ กรุณาติดต่อก่อนเวลา <b>19.00 น.</b><br><br>
+<b>⚠️ สำคัญ: Backup ข้อมูลก่อน</b> เนื่องจากต้องรีเซตเครื่องใหม่<br>
+• ตรวจสอบเครื่องก่อนออกจากสาขา<br>
+• ใส่ Apple ID <b>หลัง</b>ตั้งค่าเสร็จเท่านั้น (ถ้าใส่ระหว่างตั้งค่า โปรแกรมจะกลับมา)<br><br>
+เตรียม: เครื่อง + บัตรประชาชนตัวจริง`;
+  }
+  else if(menu==='other' && item==='app'){
+    headCls='purple'; icon='📲'; title='เข้า Mobile App / Portal ไม่ได้';
+    body=`<b>ลองแก้ไขเบื้องต้น:</b><br>
+✅ ล้าง Cache / เปลี่ยน Browser<br>
+✅ อัปเดตแอปเป็นเวอร์ชันล่าสุด<br><br>
+หากยังไม่ได้ กรุณา <b>ถ่าย Screenshot</b> หน้าจอที่พบปัญหาส่งให้เจ้าหน้าที่ด้วยนะคะ<br><br>
+ทีมเทคนิคกำลังดำเนินการแก้ไข จะแจ้งให้ทราบโดยเร็วที่สุดค่ะ 🙏`;
+  }
+  else if(menu==='other' && item==='ncb'){
+    headCls='teal'; icon='📋'; title='สถานะเครดิตบูโร (NCB)';
+    body=`บริษัทเข้าเป็นสมาชิก NCB ตั้งแต่เดือน <b>กุมภาพันธ์ 2568</b> ค่ะ<br><br>
+• สถานะการชำระที่รายงาน = ข้อมูล ณ สิ้นเดือนกุมภาพันธ์<br>
+• ยอดหนี้คงเหลืออาจไม่ตรงกับระบบล่าสุด<br>
+• เอกสารจัดส่งตามที่อยู่ในบัตรประชาชนนะคะ<br><br>
+หากสถานะ NCB ไม่ถูกต้อง กรุณาแจ้งเจ้าหน้าที่เพื่อดำเนินการต่อค่ะ`;
+  }
+  else if(menu==='other' && item==='contract'){
+    headCls='teal'; icon='📑'; title='ขอเอกสารปิดสัญญา';
+    body=`หากปิดบัญชีแล้ว ทีมงานจะดำเนินการขอหนังสือปิดสัญญา<br>
+และจัดส่งไปยัง <b>E-mail ที่ลงทะเบียนไว้</b> ให้นะคะ<br><br>
+❌ หากสถานะยังไม่ปิด → กรุณาชำระยอดคงเหลือก่อนนะคะ<br><br>
+สำหรับการดำเนินการ กรุณายืนยันตัวตนกับเจ้าหน้าที่ก่อนค่ะ 🙏`;
+  }
+  else if(menu==='other' && item==='complaint'){
+    headCls='red'; icon='📢'; title='ร้องเรียนเจ้าหน้าที่สาขา';
+    body=`ขอบคุณที่แจ้งให้ทราบนะคะ ขออภัยในความไม่สะดวกที่เกิดขึ้นอย่างจริงใจค่ะ<br><br>
+ทางทีมจะรับเรื่องไว้และดำเนินการประสานงานให้นะคะ<br><br>
+กรุณาแจ้งรายละเอียดเพิ่มเติมกับเจ้าหน้าที่ได้เลยค่ะ 🙏`;
+  }
+  else {
+    headCls='orange'; icon='🤖'; title='ข้อมูลที่ต้องการ';
+    body=`ระบบได้รับคำถามของท่านแล้ว Bot กำลังตรวจสอบข้อมูลให้ค่ะ...`;
+  }
+
+  await botSay(`<div class="ar-card">
+    <div class="ar-head ${headCls}">${icon} ${title}</div>
+    <div class="ar-body">${body}</div>
+    <div class="ar-divider"></div>
+    <div class="ar-q">ได้รับข้อมูลครบถ้วนหรือยัง?</div>
+    <div class="ar-btns">
+      <button class="ar-btn yes" onclick="infoComplete(true)">✅ ได้รับข้อมูลครบแล้ว</button>
+      <button class="ar-btn no" onclick="infoComplete(false)">ยังไม่ครบ / ต้องการคุยกับเจ้าหน้าที่</button>
+    </div>
+  </div>`, 1100);
+
+  markDone('Auto Reply (SOP)');
+  updateFlow('ได้ข้อมูลครบ?');
+}
+
+// ══════════════════════════════════════════════
+// Rich Menu อื่นๆ — Auto Reply สั้น
+// ══════════════════════════════════════════════
+async function autoReplyStatus(){
+  await botSay(`<div class="ar-card">
+    <div class="ar-head blue">📦 สถานะสัญญา</div>
+    <div class="ar-body">สำหรับตรวจสอบสถานะสัญญาของท่าน:<br><br>
+🔗 UFUND Portal: <a href="#">https://bit.ly/3RM6fpU</a><br>
+📱 หรือดาวน์โหลด Mobile App UFUND<br><br>
+หากต้องการตรวจสอบเพิ่มเติม กรุณาติดต่อเจ้าหน้าที่ CS ค่ะ</div>
+    <div class="ar-divider"></div>
+    <div class="ar-q">ต้องการความช่วยเหลือเพิ่มเติมไหมคะ?</div>
+    <div class="ar-btns">
+      <button class="ar-btn yes" onclick="infoComplete(true)">✅ ไม่ต้องการแล้ว ขอบคุณ</button>
+      <button class="ar-btn no" onclick="infoComplete(false)">ต้องการคุยกับเจ้าหน้าที่</button>
+    </div>
+  </div>`, 900);
+  markDone('Auto Reply (SOP)');
+  updateFlow('ได้ข้อมูลครบ?');
+}
+
+async function autoReplyPromo(){
+  await botSay(`<div class="ar-card">
+    <div class="ar-head green">🎁 โปรโมชั่น</div>
+    <div class="ar-body">โปรโมชั่นที่มีในขณะนี้ ขอให้ลูกค้าติดต่อสาขาที่สะดวกเพื่อสอบถามโปรโมชั่นล่าสุดได้เลยค่ะ<br><br>
+📍 สาขาเปิดบริการทุกวัน เวลา <b>11.00–20.00 น.</b><br>
+⚠️ โปรโมชั่นอาจเปลี่ยนแปลงตามช่วงเวลา กรุณาตรวจสอบกับสาขาล่าสุดค่ะ</div>
+    <div class="ar-divider"></div>
+    <div class="ar-btns">
+      <button class="ar-btn yes" onclick="infoComplete(true)">✅ รับทราบแล้ว ขอบคุณ</button>
+      <button class="ar-btn no" onclick="infoComplete(false)">ต้องการสอบถามเพิ่มเติม</button>
+    </div>
+  </div>`, 900);
+  markDone('Auto Reply (SOP)');
+  updateFlow('ได้ข้อมูลครบ?');
+}
+
+async function autoReplyBranch(){
+  await botSay(`<div class="ar-card">
+    <div class="ar-head dgreen">📍 สาขาใกล้บ้าน</div>
+    <div class="ar-body">ค้นหาสาขา UFUND ใกล้บ้าน:<br><br>
+🔗 <a href="#">ufundth.com/branch-location</a><br><br>
+สาขาที่รองรับ: <b>Ustore by Com7, Studio7, Banana</b><br>
+🕐 เปิดบริการทุกวัน <b>11.00–20.00 น.</b></div>
+    <div class="ar-divider"></div>
+    <div class="ar-btns">
+      <button class="ar-btn yes" onclick="infoComplete(true)">✅ ขอบคุณ</button>
+      <button class="ar-btn no" onclick="infoComplete(false)">สอบถามเพิ่มเติม</button>
+    </div>
+  </div>`, 900);
+  markDone('Auto Reply (SOP)');
+  updateFlow('ได้ข้อมูลครบ?');
+}
+
+// ══════════════════════════════════════════════
+// ได้ข้อมูลครบ? Branch
+// ══════════════════════════════════════════════
+async function infoComplete(complete){
+  disableAll();
+  markDone('ได้ข้อมูลครบ?');
+
+  if(complete){
+    await userSay('✅ ได้รับข้อมูลครบแล้ว ขอบคุณค่ะ', 300);
+    await botSay(`<div class="bubble bot">ยินดีที่ได้ช่วยเหลือนะคะ 😊 หากมีข้อสงสัยเพิ่มเติม สามารถติดต่อ UFUND ได้ตลอดเวลาค่ะ</div>`, 700);
+    updateFlow('Rating + ปิดเคส');
+    await sleep(400);
+    await showRatingCard(false, finishAutoPath);
+  } else {
+    await userSay('ยังไม่ครบ ต้องการคุยกับเจ้าหน้าที่', 300);
+    await startVerify();
+  }
+}
+
+// ══════════════════════════════════════════════
+// VERIFY ตัวตน
+// ══════════════════════════════════════════════
+async function startVerify(){
+  updateFlow('Verify ตัวตน');
+  await botSay(`<div class="vc-card">
+    <div class="vc-head">🔐 ยืนยันตัวตน (SOP 4.2)</div>
+    <div class="vc-body">
+      เพื่อความปลอดภัยของข้อมูลลูกค้า และป้องกันการสวมรอย<br>
+      ขออนุญาตให้ลูกค้ายืนยันตัวตนโดยขอข้อมูลดังนี้นะคะ<br><br>
+      <b>กรณีสอบถามทั่วไป:</b><br>
+      • ชื่อ-นามสกุล + เบอร์โทร<br><br>
+      <b>กรณีสอบถามเชิงลึก:</b><br>
+      • ชื่อ-นามสกุล + เลขบัตรประชาชน + เลขที่สัญญา + เบอร์โทร + E-mail<br>
+      • <i>(จำเลขสัญญาไม่ได้: ยืนยันด้วย รุ่นสินค้า/ความจุ/สี/สาขา)</i>
+    </div>
+    <div class="vc-btns">
+      <button class="vc-btn" onclick="doVerify('basic')">🪪 ยืนยันข้อมูลทั่วไป (ชื่อ + เบอร์)</button>
+      <button class="vc-btn" onclick="doVerify('full')">📄 ยืนยันข้อมูลเชิงลึก (ครบ 3 Fields)</button>
+    </div>
+  </div>`, 1000);
+  markDone('Verify ตัวตน');
+}
+
+async function doVerify(type){
+  disableAll();
+  const lbl=type==='basic'?'ยืนยันชื่อ-นามสกุล และเบอร์โทร 📋':'ยืนยันข้อมูลครบ: ชื่อ + เลขบัตร + เลขสัญญา 📄';
+  await userSay(lbl, 200);
+
+  await botSay(`<div class="ar-card">
+    <div class="ar-head green">✅ ยืนยันตัวตนสำเร็จ</div>
+    <div class="ar-body">
+      <b>ชื่อ:</b> นาย สมชาย ใจดี<br>
+      <b>เลขสัญญา:</b> UFD-2024-00xxxx<br>
+      <b>สถานะ:</b> Active ✅
+    </div>
+  </div>`, 1000);
+
+  await sleep(400);
+  await startTagSLA();
+}
+
+// ══════════════════════════════════════════════
+// TAG SLA → LIVE CHAT
+// ══════════════════════════════════════════════
+async function startTagSLA(){
+  updateFlow('Tag SLA / รวมแชท');
+
+  await botSay(`<div class="ar-card">
+    <div class="ar-head red">🏷️ Tag SLA — ส่งต่อเจ้าหน้าที่</div>
+    <div class="ar-body">
+      ระบบได้ Tag SLA เรียบร้อยแล้วค่ะ<br>
+      🔸 Priority: <b>Normal</b><br>
+      🔸 Queue: รวมแชทเจ้าหน้าที่ CS<br>
+      🔸 SLA: ตอบภายใน <b>5 นาที</b>
+    </div>
+  </div>`, 800);
+
+  await sleep(300);
+  addPill('sp-orange','สถานะ: In Progress — รอเจ้าหน้าที่รับเคส');
+  markDone('Tag SLA / รวมแชท');
+  updateFlow('Live Chat');
+  await sleep(700);
+  await startLiveChat();
+}
+
+async function startLiveChat(){
+  addSys('— Staff picks up the case in Chat pool —');
+  await botSay(`<div class="lc-banner">
+    <div class="lc-title">👤 เจ้าหน้าที่รับเคสแล้ว</div>
+    <div class="lc-sub">กำลังเชื่อมต่อกับเจ้าหน้าที่ CS...</div>
+  </div>`, 1200, false, false);
+
+  markDone('Live Chat');
+  updateFlow('ตรวจสอบ & แก้ไข');
+  await sleep(400);
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">สวัสดีครับ ผมเจ้าหน้าที่ UFUND Customer Service นะครับ 🙏<br><br>ขอทราบรายละเอียดปัญหาที่ต้องการให้ดำเนินการเพิ่มเติมได้เลยครับ</div>`, 1200, true, false);
+
+  await userSay('ชำระยอดเข้าไปแล้วแต่ระบบยังไม่ปลดล็อคเครื่องให้เลยครับ รอเกิน 30 นาทีแล้ว', 700);
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">รับทราบครับ ขอตรวจสอบข้อมูลในระบบก่อนนะครับ กรุณารอสักครู่...</div>`, 1000, true, false);
+
+  addPill('sp-blue','สถานะ: Pending — เจ้าหน้าที่กำลังตรวจสอบ');
+  await sleep(600);
+  await checkAndFix();
+}
+
+async function checkAndFix(){
+  markDone('ตรวจสอบ & แก้ไข');
+  updateFlow('แก้ได้?');
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">ตรวจสอบเรียบร้อยแล้วครับ พบว่ายังมีค่าปรับค้างอยู่ <b>150 บาท</b> ที่ยังไม่ได้ชำระ นอกจากค่างวดหลักนะครับ<br><br>หากชำระค่าปรับเพิ่มเติมแล้ว ระบบจะปลดล็อคอัตโนมัติภายใน 30 นาทีครับ 🔓</div>`, 1400, true, false);
+
+  await userSay('โอเครับ จะไปชำระเพิ่มทันทีเลย', 600);
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">ขอบคุณครับ หลังชำระแล้วกรุณาเชื่อมต่ออินเทอร์เน็ตด้วยนะครับ เพื่อให้ระบบรับข้อมูล<br><br>ลูกค้ามีคำถามอื่นเพิ่มเติมอีกไหมครับ?</div>`, 1100, true, false);
+
+  showChoice('ลูกค้าตอบว่า...', [
+    {label:'✅ ไม่มี — แก้ไขสำเร็จ', cls:'a', fn:resolvedCase},
+    {label:'💬 มีคำถามเพิ่มเติม', cls:'b', fn:moreQ}
+  ]);
+}
+
+async function moreQ(){
+  await userSay('มีครับ ชำระผ่านช่องทางไหนได้บ้าง', 300);
+  addStaffName();
+  await botSay(`<div class="bubble staff">ชำระได้หลายช่องทางครับ:<br>
+🏪 เคาน์เตอร์เซอร์วิส / 7-Eleven<br>
+📱 Mobile Banking ทุกธนาคาร<br>
+🏧 ATM → ใส่เลขสัญญา 10 หลัก<br><br>
+กรุณาชำระก่อน 23.00 น. ของวันที่กำหนดนะครับ<br><br>
+มีข้อสงสัยอื่นอีกไหมครับ?</div>`, 1200, true, false);
+
+  showChoice('ลูกค้าตอบว่า...', [
+    {label:'✅ ไม่มีแล้ว — จบการสนทนา', cls:'a', fn:resolvedCase}
+  ]);
+}
+
+// ══════════════════════════════════════════════
+// RESOLVED → อัปเดต Status → Rating
+// ══════════════════════════════════════════════
+async function resolvedCase(){
+  await userSay('ไม่มีแล้วครับ ขอบคุณมากเลยครับ 🙏', 300);
+  markDone('แก้ได้?');
+  updateFlow('อัปเดต Status');
+
+  addStaffName();
+  await botSay(`<div class="bubble staff">ยินดีที่ได้ช่วยเหลือครับ 🙏 รบกวนลูกค้าให้คะแนนความพึงพอใจด้วยนะครับ เพื่อพัฒนาบริการให้ดียิ่งขึ้นครับ</div>`, 900, true, false);
+
+  await sleep(400);
+  addPill('sp-green','สถานะ: Resolved — ดำเนินการเสร็จสิ้น ✅');
+  addSys('— อัปเดต Status: Resolved —');
+  markDone('อัปเดต Status');
+  updateFlow('Rating + ปิดเคส');
+  await sleep(500);
+  await showRatingCard(true, finishStaffPath);
+}
+
+// ══════════════════════════════════════════════
+// RATING
+// ══════════════════════════════════════════════
+async function showRatingCard(isStaff, cb){
+  const intro=isStaff
+    ?'ขอบคุณที่ใช้บริการ UFUND ครับ 🙏<br>รบกวนให้คะแนนความพึงพอใจด้วยนะครับ'
+    :'กรุณาให้คะแนนเพื่อให้เราพัฒนาบริการให้ดียิ่งขึ้นค่ะ';
+
+  await botSay(`<div class="rating-card">
+    <div class="rc-head">⭐ ประเมินความพึงพอใจ</div>
+    <div class="rc-sub">${intro}</div>
+    <div class="rc-stars">
+      <button class="rc-star" onclick="pickStar(5,this)"><span class="star-num">5 ดาว</span><span>⭐⭐⭐⭐⭐</span></button>
+      <button class="rc-star" onclick="pickStar(4,this)"><span class="star-num">4 ดาว</span><span>⭐⭐⭐⭐☆</span></button>
+      <button class="rc-star" onclick="pickStar(3,this)"><span class="star-num">3 ดาว</span><span>⭐⭐⭐☆☆</span></button>
+      <button class="rc-star" onclick="pickStar(2,this)"><span class="star-num">2 ดาว</span><span>⭐⭐☆☆☆</span></button>
+      <button class="rc-star" onclick="pickStar(1,this)"><span class="star-num">1 ดาว</span><span>⭐☆☆☆☆</span></button>
+    </div>
+  </div>`, isStaff?1000:900, false, !isStaff);
+  window._rateCb=cb;
+}
+
+async function pickStar(n,btn){
+  disableAll();btn.classList.add('picked');
+  const t=['','1 ดาว ⭐','2 ดาว ⭐⭐','3 ดาว ⭐⭐⭐','4 ดาว ⭐⭐⭐⭐','5 ดาว ⭐⭐⭐⭐⭐'];
+  await userSay(t[n],300);
+  if(window._rateCb)window._rateCb(n);
+}
+
+async function finishAutoPath(s){
+  markDone('Rating + ปิดเคส');updateFlow('จบ');
+  const msg=s>=4?`ขอบคุณมากค่ะ! ได้รับ ${s} ดาวเรียบร้อย UFUND จะพัฒนาบริการต่อไปค่ะ`:`ขอบคุณสำหรับ Feedback ค่ะ จะนำไปปรับปรุงโดยเร็วค่ะ`;
+  await botSay(`<div class="ty-card"><div class="ty-title">🙏 ขอบคุณค่ะ!</div><div class="ty-body">${msg}</div></div>`,700);
+  await sleep(300);addPill('sp-green','เคสปิดแล้ว (Case Closed) ✅');
+  addSys('— จบ (Case Closed) —');markDone('จบ');updateFlow('จบ');
+}
+
+async function finishStaffPath(s){
+  markDone('Rating + ปิดเคส');updateFlow('จบ');
+  const msg=s>=4?`ขอบคุณมากครับ! ได้รับ ${s} ดาวเรียบร้อย UFUND จะพัฒนาบริการให้ดียิ่งขึ้นครับ`:`ขอบคุณสำหรับ Feedback ครับ จะนำไปปรับปรุงโดยเร็วครับ`;
+  await botSay(`<div class="ty-card"><div class="ty-title">🙏 ขอบคุณครับ!</div><div class="ty-body">${msg}</div></div>`,700);
+  await sleep(300);addPill('sp-green','เคสปิดแล้ว (Case Closed) ✅');
+  addSys('— จบ (Case Closed) —');markDone('จบ');updateFlow('จบ');
+}
+
+// ── INIT ──
+updateFlow('Greeting');
+startGreeting();
+</script>
+</body>
+</html>
